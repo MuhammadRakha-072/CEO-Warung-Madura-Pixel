@@ -8,12 +8,13 @@ Pada awal permainan, pemain mendapatkan tiga jenis produk utama, yaitu:
 1. Mie Instan
 2. Tepung
 3. Air Mineral
+4. Permen
 
 Permainan memiliki tiga level perkembangan produk:
 
 Level 1: Pemain memulai dengan tiga produk utama.
 Level 2: Produk lanjutan terbuka setelah produk pada kategori terkait mencapai 50 penjualan.
-Level 3: Produk tahap terakhir terbuka setelah kategori terkait mencapai 100 penjualan.
+Level 3: Produk tahap terakhir terbuka setelah kategori level 2 mencapai 50 penjualan.
 
 Perkembangan produk dibagi menjadi tiga kategori:
 
