@@ -1,15 +1,33 @@
 # CEO-Warung-Madura-Pixel
-CEO Warung Madura adalah game simulasi manajemen bisnis berbasis web dengan visual pixel art. Pemain berperan sebagai pemilik warung yang mengelola warung untuk mendapat keuntungan. Setiap hari berlangsung 120 detik, dilengkapi event diskon dan laporan penjualan di akhir waktu operasional.
+## Deskripsi Aplikasi
+CEO Warung Madura merupakan game simulasi manajemen bisnis berbasis web yang mengangkat konsep pengelolaan warung kelontong. Dalam permainan ini, pemain berperan sebagai pemilik warung yang bertanggung jawab mengelola persediaan barang, melakukan pembelian stok, memperoleh pendapatan dari transaksi penjualan, serta mengembangkan usaha melalui peningkatan kapasitas penyimpanan. Game ini menggunakan sistem penjualan otomatis, di mana pembeli akan datang secara acak dan membeli produk yang tersedia. Setiap transaksi penjualan akan meningkatkan jumlah uang pemain sekaligus mengurangi persediaan barang. Permainan dibagi menjadi beberapa hari operasional. Setiap hari berlangsung selama 120 detik. Setelah waktu operasional berakhir, warung akan memasuki kondisi tutup dan sistem menampilkan laporan harian yang berisi total pendapatan, pengeluaran, keuntungan, serta jumlah barang yang berhasil terjual.
 
-## Fitur Game
-- Manajemen stok barang.
-- Pembelian persediaan dari agen.
-- Pengaturan harga jual produk.
-- Upgrade kapasitas stok.
-- Membuka produk baru.
-- Simulasi pembeli dan transaksi.
-- Event diskon.
-- Laporan penjualan dan keuangan.
+## Konsep dan Mekanisme Permainan
+Pada awal permainan, pemain mendapatkan tiga jenis produk utama, yaitu:
+1. Mie Instan
+2. Tepung
+3. Air Mineral
+Permainan memiliki tiga level perkembangan produk:
+Level 1: Pemain memulai dengan tiga produk utama.
+Level 2: Produk lanjutan terbuka setelah produk pada kategori terkait mencapai 50 penjualan.
+Level 3: Produk tahap terakhir terbuka setelah kategori terkait mencapai 100 penjualan.
+
+Perkembangan produk dibagi menjadi tiga kategori:
+
+kategori makanan pokok
+level 1: mie instan
+level 2: telur
+level 3: beras
+
+kategori makanan ringan
+level 1: tepung
+level 2: keripik
+level 3: roti
+
+kategori minuman
+level 1: air mineral 
+level 2: teh botol
+level 3: susu
 
 ## Komponen yang Digunakan
 - JavaScript
