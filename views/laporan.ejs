@@ -1,0 +1,77 @@
+<div class="panel-head">
+  <h1 class="panel-title">LAPORAN HARI KE-<%= laporan.hari %></h1>
+  <p class="panel-subtitle">Ringkasan transaksi harian warung</p>
+</div>
+
+<div class="receipt-box">
+  <div class="receipt-list">
+    <div class="receipt-row">
+      <span>Pendapatan (penjualan)</span>
+      <span class="text-profit">Rp<%= formatRp(laporan.total.jual) %></span>
+    </div>
+    <div class="receipt-row">
+      <span>Pengeluaran restock</span>
+      <span>Rp<%= formatRp(laporan.total.restock) %></span>
+    </div>
+    <div class="receipt-row">
+      <span>Pengeluaran upgrade</span>
+      <span>Rp<%= formatRp(laporan.total.upgrade) %></span>
+    </div>
+    <div class="receipt-row">
+      <span>Pengeluaran buka barang</span>
+      <span>Rp<%= formatRp(laporan.total.unlock) %></span>
+    </div>
+    <div class="receipt-row">
+      <strong>Total pengeluaran</strong>
+      <strong>Rp<%= formatRp(laporan.pengeluaran) %></strong>
+    </div>
+    <div class="receipt-row receipt-row--total">
+      <span>LABA BERSIH</span>
+      <span class="<%= laporan.laba < 0 ? 'text-loss' : 'text-profit' %>">
+        Rp<%= formatRp(laporan.laba) %> <%= laporan.laba < 0 ? '(RUGI)' : '' %>
+      </span>
+    </div>
+    <div class="receipt-row">
+      <strong>Uang sekarang</strong>
+      <strong>Rp<%= formatRp(laporan.uang) %></strong>
+    </div>
+  </div>
+</div>
+
+<div class="panel-head section-divider">
+  <h2 class="panel-title">BARANG TERJUAL</h2>
+</div>
+
+<% const daftar = Object.entries(laporan.terjual); %>
+<% if (daftar.length === 0) { %>
+  <div class="empty-state">Belum ada barang terjual hari ini.</div>
+<% } else { %>
+  <div class="item-grid">
+    <% daftar.forEach(([nama, jumlah]) => { %>
+      <article class="item-card">
+        <div class="item-card__top">
+          <div class="item-thumb">
+            <img
+              src="<%= gambarBarang(nama) %>"
+              alt="<%= nama %>"
+              class="item-thumb__img pixel-art"
+              onerror="this.onerror=null;this.src='/img/items/default.png'"
+            >
+          </div>
+          <div class="item-meta">
+            <h3 class="item-name"><%= nama %></h3>
+            <div class="stat-val">Terjual: <%= jumlah %></div>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<div style="text-align:center; margin-top:20px;">
+  <form method="POST" action="/mulai">
+    <button type="submit" class="pixel-btn pixel-btn--green pixel-btn--lg">
+      Mulai Hari Berikutnya
+    </button>
+  </form>
+</div>

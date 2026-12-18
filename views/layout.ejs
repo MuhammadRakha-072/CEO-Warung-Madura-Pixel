@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEO Warung Madura</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%
+    const isStartScreen = (currentPath === '/' && !buka);
+    const showContent = !isStartScreen;
+    const showMenuTabs = buka && currentPath !== '/laporan';
+  %>
+  <div class="app-shell <%= isStartScreen ? 'app-shell--start' : '' %>">
+
+    <!-- 1. HEADER: Judul, Status, Uang, Hari & Fase Waktu (Pagi / Siang / Sore / Malam) -->
+    <header class="top-header">
+      <div class="brand-row">
+        <a href="/" class="home-chip <%= currentPath === '/' ? 'active' : '' %>">HOME</a>
+        <a href="/" class="brand-link">CEO WARUNG MADURA</a>
+        <span class="hud-badge <%= buka ? 'hud-badge--status-buka' : 'hud-badge--status-tutup' %>" id="status-toko">
+          <%= buka ? 'BUKA' : 'TUTUP' %>
+        </span>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-badge hud-badge--uang">
+          <img src="/img/coin.png" alt="Uang" class="hud-coin pixel-art">
+          <span>Rp<strong id="uang"><%= formatRp(uang) %></strong></span>
+        </div>
+        <div class="hud-badge">
+          <span>HARI <strong id="hari"><%= hari %></strong></span>
+        </div>
+        <div class="hud-badge hud-badge--waktu hud-badge--waktu-<%= waktuHari %>" id="waktu-badge">
+          <span class="waktu-icon" aria-hidden="true"></span>
+          <strong id="label-waktu"><%= labelWaktu %></strong>
+        </div>
+      </div>
+
+      <div id="diskon" class="diskon-banner" <%= (buka && diskon) ? '' : 'hidden' %>>
+        DISKON 30%! Waktunya belanja &amp; upgrade.
+      </div>
+    </header>
+
+    <!-- 2. GAMBAR WARUNG (4 Latar Asli: Pagi, Siang, Sore, Malam + Tutup) & PENGUNJUNG -->
+    <section
+      id="warung-stage"
+      data-waktu="<%= waktuHari %>"
+      class="warung-stage <%= currentPath === '/' ? 'is-home' : '' %> <%= buka ? 'is-open' : 'is-closed' %>"
+      aria-label="Ilustrasi Warung Madura"
+    >
+      <img src="/img/warung-tutup.png" alt="Warung Madura Tutup" class="scene-img scene-img--tutup pixel-art">
+      <img src="/img/warung-pagi.png"  alt="Warung Madura Pagi"  class="scene-img scene-img--pagi pixel-art">
+      <img src="/img/warung-siang.png" alt="Warung Madura Siang" class="scene-img scene-img--siang pixel-art">
+      <img src="/img/warung-sore.png"  alt="Warung Madura Sore"  class="scene-img scene-img--sore pixel-art">
+      <img src="/img/warung-malam.png" alt="Warung Madura Malam" class="scene-img scene-img--malam pixel-art">
+
+      <div class="scene-visitors" aria-hidden="true">
+        <img src="/img/visitor-1.png" alt="" class="visitor visitor--1 pixel-art">
+        <img src="/img/visitor-2.png" alt="" class="visitor visitor--2 pixel-art">
+        <img src="/img/visitor-3.png" alt="" class="visitor visitor--3 pixel-art">
+      </div>
+
+      <% if (isStartScreen) { %>
+        <div class="stage-overlay">
+          <div class="stage-overlay__title">WARUNG SIAP DIBUKA!</div>
+          <form method="POST" action="/mulai">
+            <button type="submit" class="pixel-btn pixel-btn--green pixel-btn--lg">
+              MULAI JUALAN
+            </button>
+          </form>
+        </div>
+      <% } %>
+    </section>
+
+    <!-- 3. MENU UTAMA: Tampil hanya setelah tombol Mulai ditekan -->
+    <% if (showMenuTabs) { %>
+      <nav class="menu-tabs" aria-label="Menu Warung">
+        <a href="/katalog" class="menu-tab <%= currentPath.startsWith('/katalog') ? 'active' : '' %>">KATALOG</a>
+        <a href="/agen" class="menu-tab <%= currentPath.startsWith('/agen') ? 'active' : '' %>">AGEN</a>
+        <a href="/upgrade" class="menu-tab <%= currentPath.startsWith('/upgrade') ? 'active' : '' %>">UPGRADE</a>
+      </nav>
+    <% } %>
+
+    <!-- 4. PANEL KONTEN: Disembunyikan pada tampilan awal sebelum Mulai ditekan -->
+    <% if (showContent) { %>
+      <main class="main-panel">
+        <%- body %>
+      </main>
+    <% } %>
+
+  </div>
+
+  <script>
+    const fmtRp = (n) => Number(n || 0).toLocaleString('id-ID');
+    let lastBuka = <%= buka ? 'true' : 'false' %>;
+
+    setInterval(async () => {
+      try {
+        const r = await fetch('/api/status');
+        const data = await r.json();
+
+        if (data.selesai && location.pathname !== '/laporan') {
+          location.href = '/laporan';
+          return;
+        }
+
+        if (location.pathname === '/' && Boolean(data.buka) !== lastBuka) {
+          location.reload();
+          return;
+        }
+        lastBuka = Boolean(data.buka);
+
+        const uangEl = document.getElementById('uang');
+        const hariEl = document.getElementById('hari');
+        const diskonEl = document.getElementById('diskon');
+        const waktuBadge = document.getElementById('waktu-badge');
+        const labelWaktu = document.getElementById('label-waktu');
+        const stageEl = document.getElementById('warung-stage');
+        const statusEl = document.getElementById('status-toko');
+
+        if (uangEl) uangEl.textContent = fmtRp(data.uang);
+        if (hariEl) hariEl.textContent = data.hari;
+        if (diskonEl) diskonEl.hidden = !(data.buka && data.diskon);
+
+        if (waktuBadge && data.waktuHari) {
+          waktuBadge.className = 'hud-badge hud-badge--waktu hud-badge--waktu-' + data.waktuHari;
+        }
+        if (labelWaktu && data.labelWaktu) {
+          labelWaktu.textContent = data.labelWaktu;
+        }
+
+        if (stageEl) {
+          stageEl.classList.toggle('is-open', Boolean(data.buka));
+          stageEl.classList.toggle('is-closed', !data.buka);
+          if (data.waktuHari) {
+            stageEl.setAttribute('data-waktu', data.waktuHari);
+          }
+        }
+
+        if (statusEl) {
+          statusEl.textContent = data.buka ? 'BUKA' : 'TUTUP';
+          statusEl.classList.toggle('hud-badge--status-buka', Boolean(data.buka));
+          statusEl.classList.toggle('hud-badge--status-tutup', !data.buka);
+        }
+
+        document.querySelectorAll('[data-normal]').forEach((el) => {
+          const val = data.diskon ? el.dataset.diskon : el.dataset.normal;
+          el.textContent = fmtRp(val);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }, 500);
+  </script>
+</body>
+</html>

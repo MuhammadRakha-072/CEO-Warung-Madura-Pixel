@@ -1,0 +1,115 @@
+<div class="panel-head">
+  <h1 class="panel-title">UPGRADE KAPASITAS</h1>
+  <p class="panel-subtitle">
+    Rp<strong data-normal="<%= warung.hargaUpgrade(false) %>"
+              data-diskon="<%= warung.hargaUpgrade(true) %>"><%= formatRp(warung.hargaUpgrade()) %></strong>
+    per upgrade (+5 kapasitas)
+  </p>
+</div>
+
+<% if (pesan) { %>
+  <div class="notice-box"><%= pesan %></div>
+<% } %>
+
+<div class="item-grid">
+  <% items.forEach(i => { %>
+    <article class="item-card">
+      <div class="item-card__top">
+        <div class="item-thumb">
+          <img
+            src="<%= gambarBarang(i.nama) %>"
+            alt="<%= i.nama %>"
+            class="item-thumb__img pixel-art"
+            onerror="this.onerror=null;this.src='/img/items/default.png'"
+          >
+        </div>
+        <div class="item-meta">
+          <h2 class="item-name"><%= i.nama %></h2>
+          <div class="badge-row">
+            <span class="badge badge--<%= i.jenis %>"><%= i.jenis %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-stats">
+        <div class="stat-row">
+          <span>Stok</span>
+          <span class="stat-val"><%= i.stok %></span>
+        </div>
+        <div class="stat-row">
+          <span>Kapasitas</span>
+          <span class="stat-val"><%= i.kapasitas %> &rarr; <%= i.kapasitas + 5 %></span>
+        </div>
+      </div>
+
+      <form method="POST" action="/upgrade/beli" class="card-form"
+            onsubmit="const b=this.querySelector('button'); setTimeout(() => { b.disabled=true; b.textContent='Proses...'; }, 0);">
+        <input type="hidden" name="itemId" value="<%= i.id %>">
+        <button type="submit" class="pixel-btn pixel-btn--blue pixel-btn--full">Upgrade +5</button>
+      </form>
+    </article>
+  <% }) %>
+</div>
+
+<div class="panel-head section-divider">
+  <h2 class="panel-title">BUKA BARANG BARU</h2>
+  <p class="panel-subtitle">Capai target penjualan untuk membuka produk baru</p>
+</div>
+
+<% if (terkunci.length === 0) { %>
+  <div class="empty-state">Semua barang sudah dibuka!</div>
+<% } else { %>
+  <div class="item-grid">
+    <% terkunci.forEach(o => {
+         const persen = o.syarat.terjual > 0 ? Math.min(100, Math.round((o.terjual / o.syarat.terjual) * 100)) : 0;
+    %>
+      <article class="item-card <%= o.terpenuhi ? '' : 'is-locked' %>">
+        <div class="item-card__top">
+          <div class="item-thumb">
+            <img
+              src="<%= gambarBarang(o.nama) %>"
+              alt="<%= o.nama %>"
+              class="item-thumb__img pixel-art"
+              onerror="this.onerror=null;this.src='/img/items/default.png'"
+            >
+            <% if (!o.terpenuhi) { %>
+              <img src="/img/lock.png" alt="Terkunci" class="lock-overlay pixel-art">
+            <% } %>
+          </div>
+          <div class="item-meta">
+            <h3 class="item-name"><%= o.nama %></h3>
+            <div class="badge-row">
+              <span class="badge badge--level">LVL <%= o.level %></span>
+              <span class="badge badge--<%= o.jenis %>"><%= o.jenis %></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-stats">
+          <div class="stat-row">
+            <span>Syarat: <%= o.syarat.barang %></span>
+            <span class="stat-val"><%= o.terjual %>/<%= o.syarat.terjual %></span>
+          </div>
+          <div class="pixel-bar">
+            <div class="pixel-bar__fill is-gold" style="width: <%= persen %>%"></div>
+          </div>
+          <div class="stat-row">
+            <span>Harga Buka</span>
+            <span class="stat-val">
+              Rp<span data-normal="<%= warung.hargaUnlock(o, false) %>"
+                      data-diskon="<%= warung.hargaUnlock(o, true) %>"><%= formatRp(warung.hargaUnlock(o)) %></span>
+            </span>
+          </div>
+        </div>
+
+        <form method="POST" action="/upgrade/buka" class="card-form"
+              onsubmit="const b=this.querySelector('button'); setTimeout(() => { b.disabled=true; b.textContent='Proses...'; }, 0);">
+          <input type="hidden" name="nama" value="<%= o.nama %>">
+          <button type="submit" class="pixel-btn pixel-btn--green pixel-btn--full" <%= o.terpenuhi ? '' : 'disabled' %>>
+            <%= o.terpenuhi ? 'Buka Barang' : 'Terkunci' %>
+          </button>
+        </form>
+      </article>
+    <% }) %>
+  </div>
+<% } %>

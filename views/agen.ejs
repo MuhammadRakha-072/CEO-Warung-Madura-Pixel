@@ -1,0 +1,69 @@
+<div class="panel-head">
+  <h1 class="panel-title">AGEN KULAKAN</h1>
+  <p class="panel-subtitle">Beli stok barang sebelum rak kosong</p>
+</div>
+
+<% if (pesan) { %>
+  <div class="notice-box"><%= pesan %></div>
+<% } %>
+
+<div class="item-grid">
+  <% items.forEach(i => {
+       const ruang = Math.max(0, i.kapasitas - i.stok);
+       const persen = i.kapasitas > 0 ? Math.min(100, Math.round((i.stok / i.kapasitas) * 100)) : 0;
+  %>
+    <article class="item-card">
+      <div class="item-card__top">
+        <div class="item-thumb">
+          <img
+            src="<%= gambarBarang(i.nama) %>"
+            alt="<%= i.nama %>"
+            class="item-thumb__img pixel-art"
+            onerror="this.onerror=null;this.src='/img/items/default.png'"
+          >
+        </div>
+        <div class="item-meta">
+          <h2 class="item-name"><%= i.nama %></h2>
+          <div class="badge-row">
+            <span class="badge badge--<%= i.jenis %>"><%= i.jenis %></span>
+            <% if (ruang <= 0) { %>
+              <span class="badge badge--penuh">PENUH</span>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-stats">
+        <div class="stat-row">
+          <span>Stok</span>
+          <span class="stat-val"><%= i.stok %>/<%= i.kapasitas %></span>
+        </div>
+        <div class="pixel-bar">
+          <div class="pixel-bar__fill <%= persen <= 25 ? 'is-low' : '' %>" style="width: <%= persen %>%"></div>
+        </div>
+        <div class="stat-row">
+          <span>Sisa Ruang</span>
+          <span class="stat-val"><%= ruang %></span>
+        </div>
+        <div class="stat-row">
+          <span>Harga Beli</span>
+          <span class="stat-val stat-val--harga">
+            Rp<span data-normal="<%= warung.hargaBeliSekarang(i, false) %>"
+                    data-diskon="<%= warung.hargaBeliSekarang(i, true) %>"><%= formatRp(warung.hargaBeliSekarang(i)) %></span>
+          </span>
+        </div>
+      </div>
+
+      <form method="POST" action="/agen/beli" class="card-form"
+            onsubmit="const b=this.querySelector('button'); setTimeout(() => { b.disabled=true; b.textContent='Proses...'; }, 0);">
+        <input type="hidden" name="itemId" value="<%= i.id %>">
+        <div class="inline-form">
+          <input class="pixel-input" type="number" name="jumlah" min="1" value="1" <%= ruang <= 0 ? 'disabled' : 'required' %> aria-label="Jumlah beli <%= i.nama %>">
+          <button type="submit" class="pixel-btn pixel-btn--green" <%= ruang <= 0 ? 'disabled' : '' %>>
+            <%= ruang <= 0 ? 'Penuh' : 'Beli' %>
+          </button>
+        </div>
+      </form>
+    </article>
+  <% }) %>
+</div>

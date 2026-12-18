@@ -1,0 +1,72 @@
+<div class="panel-head">
+  <h1 class="panel-title">ETALASE WARUNG</h1>
+  <p class="panel-subtitle">
+    <%= buka ? 'Pengunjung sedang berbelanja!' : 'Tekan MULAI JUALAN untuk membuka warung.' %>
+  </p>
+</div>
+
+<div class="item-grid item-grid--compact" id="home-grid">
+  <% items.forEach(i => {
+       const persen = i.kapasitas > 0 ? Math.min(100, Math.round((i.stok / i.kapasitas) * 100)) : 0;
+  %>
+    <article class="item-card" data-item-id="<%= i.id %>">
+      <div class="item-card__top">
+        <div class="item-thumb">
+          <img
+            src="<%= gambarBarang(i.nama) %>"
+            alt="<%= i.nama %>"
+            class="item-thumb__img pixel-art"
+            onerror="this.onerror=null;this.src='/img/items/default.png'"
+          >
+        </div>
+        <div class="item-meta">
+          <h2 class="item-name"><%= i.nama %></h2>
+          <div class="badge-row">
+            <span class="badge badge--<%= i.jenis %>"><%= i.jenis %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-stats">
+        <div class="stat-row">
+          <span>Jual</span>
+          <span class="stat-val stat-val--harga js-harga">Rp<%= formatRp(i.hargaJual) %></span>
+        </div>
+        <div class="stat-row">
+          <span>Stok</span>
+          <span class="stat-val js-stok"><%= i.stok %>/<%= i.kapasitas %></span>
+        </div>
+        <div class="pixel-bar">
+          <div class="pixel-bar__fill js-bar <%= persen <= 25 ? 'is-low' : '' %>" style="width: <%= persen %>%"></div>
+        </div>
+      </div>
+    </article>
+  <% }) %>
+</div>
+
+<% if (buka) { %>
+  <script>
+    setInterval(async () => {
+      try {
+        const res = await fetch('/api/items');
+        const items = await res.json();
+        items.forEach((i) => {
+          const card = document.querySelector('[data-item-id="' + i.id + '"]');
+          if (!card) return;
+          const stokEl = card.querySelector('.js-stok');
+          const hargaEl = card.querySelector('.js-harga');
+          const barEl = card.querySelector('.js-bar');
+          const persen = i.kapasitas > 0 ? Math.min(100, Math.round((i.stok / i.kapasitas) * 100)) : 0;
+          if (stokEl) stokEl.textContent = i.stok + '/' + i.kapasitas;
+          if (hargaEl) hargaEl.textContent = 'Rp' + Number(i.hargaJual || 0).toLocaleString('id-ID');
+          if (barEl) {
+            barEl.style.width = persen + '%';
+            barEl.classList.toggle('is-low', persen <= 25);
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }, 1000);
+  </script>
+<% } %>
