@@ -1,11 +1,11 @@
 # CEO-Warung-Madura-Pixel
 ## Deskripsi Aplikasi
-CEO Warung Madura merupakan game simulasi manajemen bisnis berbasis web yang mengangkat konsep pengelolaan warung kelontong. Dalam permainan ini, pemain berperan sebagai pemilik warung yang bertanggung jawab mengelola persediaan barang, melakukan pembelian stok, memperoleh pendapatan dari transaksi penjualan, serta mengembangkan usaha melalui peningkatan kapasitas penyimpanan. Game ini menggunakan sistem penjualan otomatis, di mana pembeli akan datang secara acak dan membeli produk yang tersedia. Setiap transaksi penjualan akan meningkatkan jumlah uang pemain sekaligus mengurangi persediaan barang. Permainan dibagi menjadi beberapa hari operasional. Setiap hari berlangsung selama 120 detik. Setelah waktu operasional berakhir, warung akan memasuki kondisi tutup dan sistem menampilkan laporan harian yang berisi total pendapatan, pengeluaran, keuntungan, serta jumlah barang yang berhasil terjual.
+CEO Warung Madura adalah game simulasi bisnis berbasis web yang mengusung tema pengelolaan toko kelontong. Pemain bertindak sebagai pemilik warung yang harus mengatur ketersediaan barang, membeli stok, meraup pemasukan dari penjualan, serta memajukan usahanya dengan memperbesar kapasitas penyimpanan. Penjualan dalam game ini berjalan secara otomatis. Pembeli muncul secara acak dan membeli produk yang tersedia, sehingga setiap transaksi akan menambah uang pemain sekaligus mengurangi stok barang. Permainan terbagi ke dalam beberapa hari operasional yang masing-masing berdurasi 120 detik. Ketika waktu habis, warung akan tutup dan sistem menyajikan laporan harian berisi total pendapatan, pengeluaran, keuntungan, dan jumlah barang yang terjual.
 
 ## Konsep dan Mekanisme Permainan
-Pada awal permainan, pemain mendapatkan tiga jenis produk utama, yaitu:
+Di awal permainan, pemain akan mendapatkan tiga jenis produk utama, yaitu:
 
-1. Mie Instan
+1. Mie Instant
 2. Tepung
 3. Air Mineral
 4. Permen
@@ -19,7 +19,7 @@ Level 3: Produk tahap terakhir terbuka setelah kategori level 2 mencapai 50 penj
 Perkembangan produk dibagi menjadi tiga kategori:
 
 kategori makanan pokok
-level 1: mie instan
+level 1: mie instant
 level 2: telur
 level 3: beras
 
